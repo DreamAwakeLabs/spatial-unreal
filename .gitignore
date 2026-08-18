@@ -1,0 +1,17 @@
+# Unreal generated
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+*.sln
+*.VC.db
+*.VC.opendb
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Do not ignore Config/Content/Source by default; this repo is a plugin.

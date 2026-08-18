@@ -1,0 +1,27 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0-alpha",
+  "FriendlyName": "Dream Awake Spatial",
+  "Description": "Platform-neutral DASP runtime integration plus optional spatial-installation features for Unreal Engine.",
+  "Category": "Dream Awake",
+  "CreatedBy": "Dream Awake Labs",
+  "CreatedByURL": "https://github.com/DreamAwakeLabs",
+  "DocsURL": "https://github.com/DreamAwakeLabs/spatial-unreal",
+  "SupportURL": "https://github.com/DreamAwakeLabs/spatial-unreal/issues",
+  "CanContainContent": true,
+  "IsBetaVersion": true,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "DreamAwakeRuntime",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "DreamAwakeSpatial",
+      "Type": "Runtime",
+      "LoadingPhase": "PostDefault"
+    }
+  ]
+}
