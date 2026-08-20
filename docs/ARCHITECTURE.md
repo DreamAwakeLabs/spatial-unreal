@@ -18,7 +18,7 @@ DreamAwakeSpatial   optional GameplayFramework   optional PCG/media
                     adapter                    adapters
 ```
 
-No arrow points from DASP or `DreamAwakeRuntime` toward a game-specific framework, Seer, TouchDesigner, projector stack, or robot SDK.
+No arrow points from DASP or `DreamAwakeRuntime` toward a game-specific framework, private story engine, media-authoring tool, projector stack, or robot SDK.
 
 ## DreamAwakeRuntime
 
@@ -41,11 +41,29 @@ It must **not** assume:
 - nDisplay/projectors;
 - GameplayFramework;
 - PCG;
-- Seer;
+- a particular story/narrative provider;
 - a particular XR platform;
 - a particular TTS/animation provider.
 
 A Meta Quest title or conventional game should be able to consume this module without `DreamAwakeSpatial`.
+
+## Identity model
+
+`DreamAwakeRuntime` keeps these identities separate:
+
+```text
+nodeId          one connected Unreal runtime instance
+sessionId       DASP experience-instance scope
+participantId   human/player/agent inside that experience
+personaId       narrative identity
+embodimentId    concrete in-world/visual/audio/robot body
+```
+
+Do not collapse them into one Unreal object or connection identity.
+
+A single Unreal runtime/session may host multiple participants. A DASP session may map to one or more private provider-native sessions through an external adapter. That mapping is invisible to this plugin.
+
+Participant-scoped facts published by Unreal should carry explicit participant attribution rather than relying on node/session identity.
 
 ## DreamAwakeSpatial
 
@@ -84,17 +102,19 @@ Keep PCG as an optional module/plugin dependency so a simple XR/game consumer is
 
 ## Audio
 
-MetaSounds is appropriate for sample-accurate/local procedural/spatial audio. Long-form music direction can be implemented by another DASP node such as Orchestra. Do not put either implementation into DASP semantics.
+MetaSounds is appropriate for sample-accurate/local procedural/spatial audio. Long-form music direction can be implemented by another DASP node. Do not put a particular music implementation into DASP semantics.
+
+Narrative speech metadata should bind portable `personaId` + `utteranceId` to whatever audio/viseme side channel is active. Rig-specific expansion remains local to the runtime/embodiment adapter.
 
 ## Narrative provider boundary
 
-Unreal never imports Seer SDK/domain types. The external provider adapter translates:
+Unreal never imports a private story-engine SDK/domain model. The external provider adapter translates:
 
 ```text
-DASP <-> Seer-native runtime seam
+DASP <-> provider-native runtime seam
 ```
 
-A different provider can implement the same DASP Narrative Runtime Profile later.
+Different story/narrative providers can conform to the same DASP Narrative Runtime Profile without changing Unreal gameplay code.
 
 ## XR portability
 
@@ -115,7 +135,7 @@ Unreal-specific values may appear only in explicitly namespaced local/extension 
 3. Validate capability/target locally.
 4. Execute a deterministic local placeholder.
 5. Emit accepted + completed results.
-6. Publish a local `object.interacted` event.
+6. Publish a local `object.interacted` event with explicit participant attribution when applicable.
 7. Pass the protocol repository's shared fixture corpus.
 
-Only after this works should Seer, Reachy, PCG, or installation-specific media be added.
+Only after this works should a real narrative provider, robot/media integration, PCG, or installation-specific media be added.
