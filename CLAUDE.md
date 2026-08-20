@@ -12,7 +12,7 @@ Read in order:
 
 ## Mission
 
-Implement Unreal as a DASP runtime/executor without coupling the shared protocol to Unreal or coupling Unreal directly to a particular narrative provider.
+Implement Unreal as a DASP runtime/executor without coupling the shared protocol to Unreal or coupling Unreal directly to a particular story/narrative provider.
 
 ## Binding rules
 
@@ -22,7 +22,19 @@ Do not upstream Unreal concepts such as Actors, UObjects, GameplayTags, Gameplay
 
 ### Narrative provider independence
 
-Do not import Seer-native APIs into `DreamAwakeRuntime`. Unreal speaks DASP. A Seer↔DASP adapter lives outside this repository. A future narrative provider must be swappable without rewriting Unreal gameplay code.
+Do not import a private story-engine/provider API into `DreamAwakeRuntime`. Unreal speaks DASP. Provider↔DASP adapters live outside this repository. A future narrative provider must be swappable without rewriting Unreal gameplay code.
+
+### Identity separation
+
+Treat these as independent identities:
+
+- Unreal/DASP node identity;
+- DASP experience `sessionId`;
+- `participantId`;
+- `personaId`;
+- `embodimentId`.
+
+Do not assume one participant per Unreal world, one participant per node, one participant per DASP session, or one provider-native session per DASP session.
 
 ### Module boundary
 
@@ -34,7 +46,7 @@ Future optional adapters such as GameplayFramework or PCG must depend inward on 
 
 ### Runtime authority
 
-Unreal is authoritative for local facts it actually executes/simulates: collision, object interaction, transforms, gameplay ability success/failure, local world state, and actual action completion.
+Unreal is authoritative for local facts it actually executes/simulates: collision, object interaction, transforms, gameplay ability success/failure, inventory ownership, local world state, participant presence, and actual action completion.
 
 Narrative/LLM systems may request semantic capabilities but do not call arbitrary Unreal methods.
 
@@ -44,13 +56,14 @@ Every external action passes through local validation/capability execution and p
 
 - Work one roadmap row/PR-sized unit at a time.
 - Verify the module skeleton against a real UE 5.8.1 checkout before building on it.
-- Develop against the DASP simulator/fake provider before requiring Seer or hardware.
+- Develop against the DASP simulator/fake narrative provider before requiring any private story engine or hardware.
 - Keep transport, protocol models, execution policy, and Blueprint presentation separable.
 - Prefer Automation Tests/conformance fixtures for protocol behavior.
-- If DASP cannot express a needed semantic concept, propose a protocol change rather than inventing a private Seer/Unreal wire message.
+- If DASP cannot express a needed semantic concept, propose a protocol change rather than inventing a private provider/Unreal wire message.
+- Public docs/code must not disclose private narrative-provider names, private endpoints, or private wire models.
 
 ## First vertical slice
 
 Simulator → DASP `action.request` → Unreal capability executor → local effect → DASP `action.result`, plus Unreal interaction → DASP `event.observed`.
 
-No Seer is required for this slice.
+No narrative provider is required for this slice.
