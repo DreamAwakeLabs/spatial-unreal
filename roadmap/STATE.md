@@ -24,4 +24,8 @@ Repository-grounded implementation queue. Do not mark a row done merely because 
 
 The checked-in C++ is intentionally only a module skeleton and must be compiler-verified before downstream implementation assumes it is correct.
 
+The `DreamAwake.*` Automation smoke tests and `scripts/Verify-Unreal.ps1` are
+ready for a UE 5.8 Windows run. Do not mark `UNREAL-01` done until BuildPlugin,
+module loading, and both tests pass in that environment.
+
 Public code and docs remain provider-neutral: real story/narrative engines are integrated externally through DASP adapters rather than named or imported here.
